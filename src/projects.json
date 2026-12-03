@@ -291,20 +291,25 @@
     "categories": [
       "Apps"
     ],
-    "platforms": [],
+    "platforms": [
+      "ios"
+    ],
     "capabilities": [
       "parenting",
       "routines",
       "family"
     ],
-    "status": "building",
+    "status": "live",
     "featured": true,
-    "url": null,
+    "url": "https://apps.apple.com/app/id6798962629",
     "image": "assets/parently.png",
     "imageClass": "app-icon-image",
     "imageAlt": "Parently app icon",
-    "caption": "App",
+    "caption": "iOS Ready",
     "legacyKey": "APP-parently",
+    "platformReleases": {
+      "ios": "live"
+    },
     "experience": {
       "projectId": "app-parently",
       "publicArchitecture": {
