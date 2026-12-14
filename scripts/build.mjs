@@ -29,7 +29,8 @@ for(const [slug,[title,description,content]] of Object.entries(companyPages)){
  const html=head+'<body><a class="skip" href="#main">Skip to content</a>'+header+'<main id="main">'+content.replace('<!-- PROJECT_REGISTRY -->',work).replace('<!-- IDEA_ENTRY -->',hub+entry)+socialCta('company_page')+'</main>'+footer+'</body></html>';
  fs.mkdirSync('dist/'+slug,{recursive:true});fs.writeFileSync('dist/'+slug+'/index.html',html);companyFiles.push(slug+'/index.html');
 }
-fs.writeFileSync('dist/index.html',page.replace('</main>',socialCta('homepage')+'</main>'));fs.copyFileSync('src/projects.json','dist/projects.json');
+const businessVerificationTag = '<meta name="business-profile-verification" content="9td9W-_scWiufdxWvfegddunWLh_nxBVNBsldWPc4CI">';
+fs.writeFileSync('dist/index.html',page.replace('</head>',businessVerificationTag+'</head>').replace('</main>',socialCta('homepage')+'</main>'));fs.copyFileSync('src/projects.json','dist/projects.json');
 for(const file of ['os.js','os.css','matcher.js','builder.js','terminal.js','experience-state.js','experiences.js','experiences.css','playground.js','universe.js'])fs.copyFileSync('src/'+file,'dist/'+file);
 console.log(`Built ${projects.length} project cards and interactive portfolio assets.`);
 // Embed an explicit public-file allowlist in the Worker; no repository source is served.
