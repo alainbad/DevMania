@@ -18,7 +18,7 @@ const einvoiceVisual = `<div class="o-pic"><div class="o-flow" role="img" aria-l
   node(' o-us', '<path d="M8 7 4 12l4 5M16 7l4 5-4 5M14 4l-4 16"/>', 'The connector', 'Maps fields, checks data, sends', 'DevMania builds'),
   node('', '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>', 'Accredited provider', 'The one you appoint', 'You choose'),
   node('', '<path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6"/>', 'Tax authority', 'Receives the invoice data', 'Via provider')
-].join('<div class="o-arrow" aria-hidden="true"></div>')}</div><div class="o-dates"><div><strong>31 Mar 2027</strong><span>Appoint your accredited provider</span></div><div><strong>1 Jul 2027</strong><span>Go live with e-invoicing</span></div></div><p class="o-note">Dates for businesses under AED 50M revenue, per KPMG, July 2026. Confirm with your tax advisor.</p></div>`;
+].join('<div class="o-arrow" aria-hidden="true"></div>')}</div><div class="o-dates"><div><strong>31 Mar 2027</strong><span>Appoint your accredited provider</span></div><div><strong>1 Jul 2027</strong><span>Go live with e-invoicing</span></div></div><p class="o-note">Dates for businesses under AED 50M revenue, per UAE Ministry of Finance guidance, October 2026. Confirm with your tax advisor.</p></div>`;
 
 export const offers = [
   {
