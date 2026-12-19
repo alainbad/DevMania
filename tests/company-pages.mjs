@@ -16,7 +16,7 @@ for(const path of companyPaths){
  const html=fs.readFileSync('dist'+path+'index.html','utf8');
  assert.equal((html.match(/<h1>/g)||[]).length,1);assert(html.includes('href="/">Home</a>'));
  if(['/projects/','/scope/','/about/','/contact/','/support/'].includes(path))assert(html.includes(`href="${path}" aria-current="page"`));assert(html.includes(`href="https://www.dev-mania.com${path}"`));
- assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('https://www.dev-mania.com'+path));
+ if(path!=='/store/')assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('https://www.dev-mania.com'+path));
  assert.equal((await worker.fetch(new Request('https://www.dev-mania.com'+path),{})).status,200);
  assert.equal((await cloudflare.fetch(new Request('https://www.dev-mania.com'+path),{ASSETS:{fetch:()=>new Response('asset')}})).status,200);
  assert.equal((await worker.fetch(new Request('https://www.dev-mania.com'+path.slice(0,-1)),{})).status,308);

@@ -89,6 +89,8 @@ function productMarkup(product, path, details) {
  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
+const STORE_ROBOTS='<meta name="robots" content="noindex, follow">';
+
 export function buildStore(){
  const base=fs.readFileSync('dist/store/index.html','utf8').replaceAll('<link rel="stylesheet" href="/store.css">','');const files=[];
  const nav=active=>`<nav class="store-tabs" aria-label="Design categories"><a href="/store/" ${!active?'aria-current="page"':''}>All designs</a>${Object.entries(categories).map(([k,n])=>`<a href="/store/${k}/" ${active===k?'aria-current="page"':''}>${n} <span class="store-category-count">${products.filter(p=>p.categories.includes(k)).length}</span></a>`).join('')}</nav>`;
@@ -97,6 +99,8 @@ export function buildStore(){
  const card=p=>`<article class="store-card">${preview(p)}<div class="store-card-body"><p class="store-label">${p.categories.map(c=>categories[c]).join(' · ')}</p><h2><a href="/store/design/${p.slug}/">${esc(p.name)}</a></h2><p>${esc(p.description)}</p><div class="store-price"><strong>$2</strong><span>USD · one-time</span></div><a class="button" href="/store/design/${p.slug}/">${p.kind==='prompt-pack'?'View prompt pack':'View design'}</a>${buy(p)}</div></article>`;
  function write(path,title,description,content,markup=''){
   let html=base.replace(/<title>.*?<\/title>/,`<title>${esc(title)} | DevMania</title>`).replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${esc(description)}">`).replace(/<meta property="og:title" content="[^"]*">/,`<meta property="og:title" content="${esc(title)} | DevMania">`).replace(/<meta property="og:description" content="[^"]*">/,`<meta property="og:description" content="${esc(description)}">`).replaceAll('https://www.dev-mania.com/store/','https://www.dev-mania.com'+path).replace('</head>',() => markup+'<link rel="stylesheet" href="/store.css"></head>');
+  // Store pages are thin $2 listings; keep them out of search results but let crawlers follow their links.
+  html=/<meta name="robots" content="[^"]*">/.test(html)?html.replace(/<meta name="robots" content="[^"]*">/,STORE_ROBOTS):html.replace('</head>',STORE_ROBOTS+'</head>');
   html=html.replace(/<main id="main">[\s\S]*?<\/main>/,`<main id="main"><section class="section company-page store-page">${content}<dialog id="store-email-dialog" class="store-email-dialog" aria-labelledby="store-email-title"><form><button type="button" class="store-dialog-close" aria-label="Close checkout" onclick="this.closest('dialog').close()">×</button><span class="eyebrow">SECURE CHECKOUT</span><h2 id="store-email-title">Where should we send your download?</h2><p data-checkout-design></p><label for="store-delivery-email">Email address</label><input id="store-delivery-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"><p class="store-help">We’ll send your private download link here after payment. You’ll pay securely on Ziina.</p><button type="submit" class="button">Continue to payment · $2</button><p class="store-help">By continuing, you agree to our <a href="/terms/">terms</a> and <a href="/refunds/">refund policy</a>. See our <a href="/privacy/">privacy policy</a>.</p></form></dialog><div class="store-feedback"><p id="store-status" role="status">Checking checkout availability…</p><div id="store-downloads"></div></div><p class="store-help">A digital ZIP download for each product. Prompt packs require your own n8n and model access; third-party subscriptions and usage fees are separate. The amount and any applicable tax are shown before payment. After confirmed payment, download here or from the private link sent to your checkout email.</p><p class="store-help">Questions about a design or order? <a href="/support/">Contact DevMania</a>.</p><noscript><p>Enable JavaScript to use secure checkout.</p></noscript></section><script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script><script src="/store.js" defer></script></main>`);
   const file=path.slice(1)+'index.html';fs.mkdirSync('dist/'+path.slice(1),{recursive:true});fs.writeFileSync('dist/'+file,html);files.push(file);
  }
@@ -125,6 +129,7 @@ export function buildStore(){
  fs.mkdirSync('dist/store-videos/designs',{recursive:true});
  for(const p of products.filter(p=>p.kind!=='prompt-pack'||p.previewVideo))fs.writeFileSync('dist/store-videos/designs/'+p.slug+'.mp4',fs.readFileSync('src/store-videos/designs/'+p.slug+'.mp4'));
  fs.copyFileSync('src/store.css','dist/store.css');
- const sitemap='dist/sitemap.xml';if(fs.existsSync(sitemap)){let xml=fs.readFileSync(sitemap,'utf8');const entries=files.filter(f=>f.endsWith('index.html')).map(f=>'https://www.dev-mania.com/'+f.replace(/index\.html$/,'')).filter(url=>!xml.includes('<loc>'+url+'</loc>'));xml=xml.replace('</urlset>',entries.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>');fs.writeFileSync(sitemap,xml)}
+ // Store pages are noindex, so they stay out of the sitemap.
+ const sitemap='dist/sitemap.xml';if(fs.existsSync(sitemap)){const xml=fs.readFileSync(sitemap,'utf8');fs.writeFileSync(sitemap,xml.replace(/<url><loc>https:\/\/www\.dev-mania\.com\/store\/[^<]*<\/loc><\/url>/g,''))}
  files.push('store.css');return files;
 }
