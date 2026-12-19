@@ -1,0 +1,29 @@
+# DevMania
+
+> DevMania builds websites, mobile apps, API integrations and AI automation for businesses in the UAE, from Dubai and Beirut. It offers fixed-scope packages with starting prices in AED, excluding VAT.
+
+## Services
+
+- [Website and web app development in Dubai](https://www.dev-mania.com/services/website-development/): business websites and web apps, including booking and shipment-tracking projects.
+- [Mobile app development in Dubai](https://www.dev-mania.com/services/mobile-app-development/): iOS and Android apps, such as Invoice Mini and Trackora.
+- [API integration](https://www.dev-mania.com/services/api-integration/): connecting websites and apps to external services, with clear data flows and error handling.
+- [AI solutions and automation in Dubai](https://www.dev-mania.com/services/ai-business-solutions/): practical AI workflows, document analysis and small automation pilots with human review.
+
+## Fixed-scope offers
+
+- [Launch Site](https://www.dev-mania.com/offers/launch-site/): a business website of 5 to 7 pages with WhatsApp enquiries and basic SEO, live in two weeks. From AED 4,500.
+- [AI Ops Pilot](https://www.dev-mania.com/offers/ai-ops-pilot/): automates one repeated task, like reading supplier quotes or sorting enquiries, with a person approving every result, in 3 to 4 weeks. From AED 9,500, then from AED 500 a month.
+- [E-invoicing Readiness](https://www.dev-mania.com/offers/e-invoicing-readiness/): connects an ERP, invoicing tool or spreadsheets to an accredited UAE e-invoicing provider and tests it before go-live. From AED 7,500.
+
+## Industries
+
+- [UAE trading companies](https://www.dev-mania.com/industries/trading-companies/): e-invoicing, ERP and API integrations, and workflow automation for trading and distribution companies.
+
+## More
+
+- [Pricing](https://www.dev-mania.com/pricing/): how DevMania quotes websites and mobile apps in Dubai.
+- [Projects](https://www.dev-mania.com/projects/): published and in-progress websites, apps and SaaS projects.
+- [Free tools](https://www.dev-mania.com/tools/): a website brief builder and a website launch checklist.
+- [Blog](https://www.dev-mania.com/blog/): practical guides to websites, apps, API integration and AI for business owners.
+- [About](https://www.dev-mania.com/about/)
+- [Contact](https://www.dev-mania.com/contact/): email alainbadran@dev-mania.com or WhatsApp +971 56 640 7476.

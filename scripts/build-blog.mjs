@@ -1,4 +1,4 @@
-import {socialCta,instagramUrl} from './social.mjs';
+import {socialCta,instagramUrl,googleBusinessProfileUrl} from './social.mjs';
 import {navigation,companyPaths} from './navigation.mjs';
 import {buildGrowth,toolPaths} from './growth.mjs';
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const url=p=>'/blog/'+p.slug+'/';
 const categories=[...new Set(posts.map(p=>p.category))];
 const jsonld=x=>JSON.stringify(x).replace(/</g,'\\u003c');
-const org={'@type':'Organization',name:'DevMania',url:origin+'/',logo:origin+'/assets/logo.png',sameAs:[instagramUrl]};
+const org={'@type':'Organization',name:'DevMania',url:origin+'/',logo:origin+'/assets/logo.png',sameAs:[instagramUrl,googleBusinessProfileUrl]};
 const card=p=>`<article class="journal-card"><span class="journal-category">${esc(p.category)}</span><h2><a href="${url(p)}">${esc(p.title)}</a></h2><p>${esc(p.description)}</p><span class="journal-meta">${minutes(p)} min read <span aria-hidden="true"></span></span></article>`;
 const minutes=p=>Math.max(1,Math.ceil(p.sections.map(s=>s.text).join(' ').split(/\s+/).length/200));
 const publishedDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -65,6 +65,7 @@ export function buildBlog(){
  fs.writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /server/\nDisallow: /.openai/\nSitemap: ${origin}/sitemap.xml\n`);
  const xmlEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
  fs.writeFileSync('dist/feed.xml','<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>DevMania Journal</title><link>'+origin+'/blog/</link><description>Practical guides to websites, apps and AI workflows.</description><language>en</language>'+posts.map(p=>'<item><title>'+xmlEscape(p.title)+'</title><link>'+origin+url(p)+'</link><guid>'+origin+url(p)+'</guid><description>'+xmlEscape(p.description)+'</description></item>').join('')+'</channel></rss>');
- files.push('sitemap.xml','robots.txt','feed.xml');
+ fs.copyFileSync('src/llms.txt','dist/llms.txt');
+ files.push('sitemap.xml','robots.txt','feed.xml','llms.txt');
  console.log(`Built ${posts.length} articles and ${categories.length} topic pages.`);return files;
 }

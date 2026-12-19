@@ -1001,6 +1001,7 @@
   },
   {
     "id": "website-the-betrix",
+    "hidden": true,
     "slug": "website-the-betrix",
     "name": "The Betrix",
     "shortDescription": "The Betrix brings casino games and sports betting together with player accounts and wallet management. An admin panel handles account activity, promotions and platform operations.",
@@ -1127,6 +1128,7 @@
   },
   {
     "id": "website-go-betrix",
+    "hidden": true,
     "slug": "website-go-betrix",
     "name": "Go Betrix",
     "shortDescription": "GoBetrix lets sports fans browse events, betting markets and odds. Players can build a bet slip and follow their betting activity on mobile or desktop.",
