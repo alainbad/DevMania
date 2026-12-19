@@ -1,3 +1,4 @@
+import './branch-guard.mjs';
 import './build.mjs';
 import fs from 'node:fs';
 
