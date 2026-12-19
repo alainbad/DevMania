@@ -3,6 +3,7 @@ import {navigation,companyPaths} from './navigation.mjs';
 import {buildGrowth,toolPaths} from './growth.mjs';
 import fs from 'node:fs';
 import {services} from './services.mjs';
+import {buildOffers,offerPaths} from './offers.mjs';
 import {googleTag} from './analytics.mjs';
 export const posts=JSON.parse(fs.readFileSync('src/blog/posts.json','utf8'));
 const origin='https://www.dev-mania.com';
@@ -34,6 +35,7 @@ export function buildBlog(){
  const files=['blog.css'];
  function write(path,html){const file=path+'index.html';fs.mkdirSync('dist/'+path,{recursive:true});fs.writeFileSync('dist/'+file,html.replace('</head>',googleTag+'</head>'));files.push(file);}
  files.push(...buildGrowth(page,write));
+ files.push(...buildOffers(page,write,org,origin));
  for(const service of services){
   const path='/services/'+service.slug+'/';
   const items=[['Home','/'],[service.heading,path]];
@@ -58,7 +60,7 @@ export function buildBlog(){
  const body=`${crumbs(items)}<article><header class="article-header"><a class="journal-eyebrow" href="${topic}">${esc(p.category)}</a><h1>${esc(p.title)}</h1><p class="article-deck">${esc(p.description)}</p><div class="journal-meta">By <a href="/about/">DevMania</a> · <time datetime="${p.date}">${publishedDate.format(new Date(p.date))}</time> · ${minutes(p)} min read</div></header><div class="share-links" aria-label="Share this guide"><a data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><a data-share="whatsapp" href="https://api.whatsapp.com/send?text=${encodeURIComponent(p.title+' '+origin+path)}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></div><div class="article-layout"><aside class="article-toc"><nav aria-label="In this article"><h2>In this guide</h2>${p.sections.map((s,i)=>`<a href="#section-${i+1}">${esc(s.heading)}</a>`).join('')}</nav></aside><div class="article-body">${p.sections.map(articleSection).join('')}${p.sources.length?`<section class="article-sources"><h2>Official references</h2><ul>${p.sources.map(([label,link])=>`<li><a href="${esc(link)}" rel="noopener noreferrer">${esc(label)} </a></li>`).join('')}</ul></section>`:''}${nextStep}</div></div></article><section class="related"><span class="journal-eyebrow">KEEP EXPLORING</span><h2>Related guides</h2><div class="journal-grid">${related.map(card).join('')}</div></section>`;
  write(path.slice(1),page(p.title,p.description,path,body,{'@context':'https://schema.org','@graph':[{'@type':'BlogPosting',headline:p.title,description:p.description,datePublished:p.date,dateModified:p.date,mainEntityOfPage:origin+path,url:origin+path,author:org,publisher:org,image:origin+'/assets/hero-build.png',articleSection:p.category,inLanguage:'en',wordCount:p.sections.map(s=>s.text).join(' ').split(/\s+/).length},breadcrumbs(items)]},'article'));
  }
- const urls=['/',...companyPaths,...toolPaths,...services.map(s=>'/services/'+s.slug+'/'),'/blog/',...categories.map(c=>'/blog/topics/'+slug(c)+'/'),...posts.map(url)];
+ const urls=['/',...companyPaths,...toolPaths,...services.map(s=>'/services/'+s.slug+'/'),...offerPaths,'/blog/',...categories.map(c=>'/blog/topics/'+slug(c)+'/'),...posts.map(url)];
  fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(path=>`<url><loc>${origin+path}</loc></url>`).join('')+'</urlset>\n');
  fs.writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /server/\nDisallow: /.openai/\nSitemap: ${origin}/sitemap.xml\n`);
  const xmlEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
