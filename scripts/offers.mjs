@@ -18,7 +18,15 @@ const einvoiceVisual = `<div class="o-pic"><div class="o-flow" role="img" aria-l
   node(' o-us', '<path d="M8 7 4 12l4 5M16 7l4 5-4 5M14 4l-4 16"/>', 'The connector', 'Maps fields, checks data, sends', 'DevMania builds'),
   node('', '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>', 'Accredited provider', 'The one you appoint', 'You choose'),
   node('', '<path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6"/>', 'Tax authority', 'Receives the invoice data', 'Via provider')
-].join('<div class="o-arrow" aria-hidden="true"></div>')}</div><div class="o-dates"><div><strong>31 Mar 2027</strong><span>Appoint your accredited provider</span></div><div><strong>1 Jul 2027</strong><span>Go live with e-invoicing</span></div></div><p class="o-note">Dates for businesses under AED 50M revenue, per UAE Ministry of Finance guidance, October 2026. Confirm with your tax advisor.</p></div>`;
+].join('<div class="o-arrow" aria-hidden="true"></div>')}</div><div class="o-dates"><div><strong>31 Mar 2027</strong><span>Appoint your accredited provider</span></div><div><strong>1 Jul 2027</strong><span>Go live with e-invoicing</span></div></div><p class="o-note">Dates for businesses under AED 50M revenue, set by Ministerial Decision No. 244 of 2025, Article 5. Confirm with your tax advisor.</p></div>`;
+
+// Official source for every e-invoicing date on the site. Checked 19 December 2026.
+export const einvoiceSource = 'https://tax.gov.ae/datafolder/Files/Legislation/2025/Ministerial%20Decision%20No.%20244%20of%202025%20on%20The%20Implementation%20of%20the%20Electronic%20Invoicing%20System.pdf';
+const einvoiceDeadlines = ['UAE e-invoicing deadlines', 'Ministerial Decision No. 244 of 2025 sets when each group must appoint an Accredited Service Provider and start issuing e-invoices.', [
+  ['Annual revenue under AED 50 million', 'Appoint a provider by 31 March 2027', 'Go live by 1 July 2027'],
+  ['Annual revenue of AED 50 million or more', 'Appointment deadline has passed', 'Go live by 1 January 2027'],
+  ['Government entities', 'Appoint a provider by 31 March 2027', 'Go live by 1 October 2027']],
+  'Businesses that only sell to consumers (B2C) are outside the system until a later ministerial decision. Revenue means gross income in your most recent accounting period.'];
 
 export const offers = [
   {
@@ -87,14 +95,16 @@ export const offers = [
   },
   {
     slug: 'e-invoicing-readiness', name: 'E-invoicing Readiness',
-    title: 'E-invoicing Readiness: Connect Your Invoices to Your Provider, From AED 7,500',
-    description: 'DevMania connects your invoicing tool, ERP or spreadsheets to the accredited e-invoicing provider you appoint, tested before go-live. From AED 7,500.',
-    h1: 'Connect your invoices to your e-invoicing provider before go-live.',
-    lede: 'You choose an accredited provider. We connect your invoicing tool, ERP or spreadsheets to it, so invoices flow without retyping.',
+    title: 'UAE E-invoicing Integration for Your ERP, From AED 7,500',
+    description: 'Get ready for UAE e-invoicing. We connect your ERP, invoicing tool or spreadsheets to your accredited provider and test it before go-live. From AED 7,500.',
+    h1: 'UAE e-invoicing: connect your invoices to your provider before go-live.',
+    lede: 'You choose an accredited provider. We connect your invoicing tool, ERP or spreadsheets to it, so invoices flow without retyping. For trading companies and other businesses under AED 50 million revenue, go-live is 1 July 2027.',
     facts: [['From', 'AED 7,500'], ['Timeline', 'After discovery']],
     msg: "Hi DevMania, I'd like to talk about E-invoicing Readiness.",
     warn: 'DevMania is not an accredited e-invoicing service provider. We build the connection to the provider you appoint.',
     visual: einvoiceVisual,
+    deadlines: einvoiceDeadlines,
+    related: [['Software for UAE trading companies', '/industries/trading-companies/'], ['API integration for websites and apps', '/services/api-integration/']],
     who: ['Who it’s for', 'Businesses whose invoices don’t come out of a ready-made e-invoicing system.', [
       ['Custom or older ERPs', 'Your system works, but it was never built to talk to an e-invoicing provider.'],
       ['Spreadsheet invoicing', 'Invoices are built in Excel or a simple tool and need clean, structured data.'],
@@ -113,18 +123,82 @@ export const offers = [
       ['Payment above AED 15,000', '30% to start, 40% when testing with your provider passes, 30% at go-live'],
       ['Not included', 'The accredited provider’s own fees, and tax or accounting advice']]],
     faq: [
+      ['Who has to use e-invoicing in the UAE?', 'Businesses subject to the system, in phases set by Ministerial Decision No. 244 of 2025. Businesses under AED 50 million annual revenue must appoint an Accredited Service Provider by 31 March 2027 and go live by 1 July 2027. Businesses that only sell to consumers are outside the system until a later decision.'],
+      ['What is an Accredited Service Provider?', 'A provider accredited under the UAE e-invoicing system. Every business in scope must appoint one. Your invoices go through that provider, so your systems need to send it clean, complete data.'],
       ['Are you an accredited provider?', 'No. You appoint an accredited provider. We connect your systems to them.'],
       ['Which providers do you work with?', 'The one you choose. We check their technical requirements during discovery.'],
       ['Do you replace my accountant?', 'No. Your accountant keeps the tax and compliance work. We do the build.'],
-      ['When should we start?', 'Before your provider deadline, so there is time to test. Discovery takes a short call.']]
+      ['When should we start?', 'Before your provider deadline, so there is time to test. Discovery takes a short call.'],
+      ['Can we start before our deadline?', 'Yes. Voluntary implementation has been open since 1 July 2026, so you can test and go live early.']]
   }
 ];
 
 export const offerPaths = offers.map(o => '/offers/' + o.slug + '/');
 
+// Industry page for UAE trading companies. It points to the offers above and makes no client or result claims.
+const tradingVisual = `<div class="o-pic"><div class="o-flow" role="img" aria-label="How a trading company's work can connect: orders and supplier quotes, then the ERP or accounting system, then invoices, then the accredited e-invoicing provider.">${[
+  node('', '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>', 'Orders and quotes', 'Website, WhatsApp, supplier emails', 'Coming in'),
+  node(' o-us', '<path d="M8 7 4 12l4 5M16 7l4 5-4 5M14 4l-4 16"/>', 'Integrations', 'No retyping between systems', 'DevMania builds'),
+  node('', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>', 'ERP or accounting', 'Stock, customers, invoices', 'Yours'),
+  node('', '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>', 'E-invoicing provider', 'The one you appoint', 'You choose')
+].join('<div class="o-arrow" aria-hidden="true"></div>')}</div><div class="o-dates"><div><strong>31 Mar 2027</strong><span>Appoint your e-invoicing provider</span></div><div><strong>1 Jul 2027</strong><span>Go live with e-invoicing</span></div></div><p class="o-note">Dates for businesses under AED 50M revenue, set by Ministerial Decision No. 244 of 2025, Article 5. Confirm with your tax advisor.</p></div>`;
+
+export const trading = {
+  path: '/industries/trading-companies/', name: 'Trading companies',
+  title: 'Software and Integrations for UAE Trading Companies',
+  description: 'E-invoicing, ERP and API integrations, and workflow automation for UAE trading and distribution companies. Fixed-scope offers from AED 4,500.',
+  h1: 'Software and integrations for UAE trading companies.',
+  lede: 'Trading and distribution teams run on quotes, purchase orders, stock and invoices spread across email, WhatsApp, spreadsheets and an ERP. We connect those systems, get your invoices ready for e-invoicing, and take repeated tasks off your team.',
+  facts: [['Offers from', 'AED 4,500'], ['E-invoicing go-live', '1 July 2027']],
+  msg: "Hi DevMania, I run a trading company and I'd like to talk about our systems.",
+  needs: ['What trading companies need now', 'Three pieces of work come up again and again. Start with the one that has a deadline.', [
+    ['E-invoicing connection', 'If your annual revenue is under AED 50 million, you must appoint an accredited provider by 31 March 2027 and go live by 1 July 2027. Your invoicing tool or ERP has to send that provider clean, complete data.', '/offers/e-invoicing-readiness/', 'See E-invoicing Readiness, from AED 7,500'],
+    ['ERP and API integrations', 'Orders from your website, stock in your warehouse system and customers in your accounting tool often live apart. We connect them so a sale is entered once.', '/services/api-integration/', 'How we plan an API integration'],
+    ['Operations automation', 'Reading supplier quotes into one comparison table, sorting enquiries or entering packing lists and delivery notes. A person on your team approves every result.', '/offers/ai-ops-pilot/', 'See AI Ops Pilot, from AED 9,500']]],
+  start: ['Where to start', 'Pick by what is closest to a deadline or costs your team the most hours.', [
+    ['Invoices built in Excel or an older ERP', 'Start with E-invoicing Readiness. We review where your invoices come from and what data is missing.'],
+    ['A sale typed into two or three systems', 'Start with one integration, for example website orders into your ERP.'],
+    ['Buyers comparing supplier quotes by hand', 'Start with an AI Ops Pilot on your real quotes, measured against the manual way.'],
+    ['No website, or an old one buyers don’t trust', 'Start with a Launch Site, live in two weeks.']]],
+  prices: ['Offers with a starting price', 'All prices exclude VAT. Your fixed price is set after a short discovery call.', [
+    ['E-invoicing Readiness', 'From AED 7,500', '/offers/e-invoicing-readiness/'],
+    ['AI Ops Pilot', 'From AED 9,500, then from AED 500 a month', '/offers/ai-ops-pilot/'],
+    ['Launch Site', 'From AED 4,500', '/offers/launch-site/'],
+    ['Custom integration', 'Quoted after you send a brief', '/services/api-integration/']]],
+  faq: [
+    ['Do trading companies need e-invoicing in the UAE?', 'Yes, if they are subject to the system and sell to other businesses. Businesses under AED 50 million annual revenue must appoint an Accredited Service Provider by 31 March 2027 and go live by 1 July 2027, under Ministerial Decision No. 244 of 2025.'],
+    ['Do we need a new ERP?', 'Usually not. We connect the ERP, accounting tool or spreadsheets you already use to your provider and to your other systems.'],
+    ['Can you connect our website orders to our ERP?', 'Yes, where the ERP offers an API or a supported import. We check that during discovery, before you pay for the build.'],
+    ['Are you an accredited e-invoicing provider?', 'No. You appoint an accredited provider. We build the connection between your systems and that provider.'],
+    ['Do you work with free zone companies?', 'Yes. These offers are open to mainland and free zone companies. Your accountant confirms how e-invoicing applies to your entity.']]
+};
+
+function renderTrading(t) {
+  const [needH, needP, needs] = t.needs;
+  const [startH, startP, starts] = t.start;
+  const [priceH, priceP, prices] = t.prices;
+  return `<div class="offer">${offerNav('')}
+<nav class="breadcrumbs o-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">${esc(t.name)}</span></nav>
+<section class="o-hero"><div class="o-hero-grid"><div><p class="o-kicker">For trading companies</p><h1>${esc(t.h1)}</h1><p class="o-lede">${esc(t.lede)}</p><div class="o-facts">${t.facts.map(([k, v]) => `<div><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>${waButton(t.msg)}</div>${tradingVisual}</div></section>
+<section class="o-sec"><div class="o-split"><div><h2>${esc(needH)}</h2><p>${esc(needP)}</p></div><div class="o-who">${needs.map(([h, p, href, label]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p><p><a class="o-more" href="${href}">${esc(label)}</a></p></div>`).join('')}</div></div></section>
+${deadlinesSection(einvoiceDeadlines)}
+<section class="o-sec"><div class="o-split"><div><h2>${esc(startH)}</h2><p>${esc(startP)}</p></div><ul class="o-get">${starts.map(([h, p]) => `<li>${esc(h)}<span>${esc(p)}</span></li>`).join('')}</ul></div></section>
+<section class="o-sec"><div class="o-split"><div><h2>${esc(priceH)}</h2><p>${esc(priceP)}</p></div><div class="o-terms"><dl>${prices.map(([dt, dd, href]) => `<div><dt><a href="${href}">${esc(dt)}</a></dt><dd>${esc(dd)}</dd></div>`).join('')}</dl></div></div></section>
+<section class="o-sec" id="questions"><div class="o-split"><div><h2>Questions</h2></div><div class="o-faq">${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
+<section class="o-cta"><div><h2>Tell us how your orders and invoices move today.</h2><p>Dubai and Beirut. One conversation, a fixed scope and a clear price.</p></div>${waButton(t.msg, 'Message us about your systems')}</section>
+</div>`;
+}
+export const industryPaths = [trading.path];
+
 function offerNav(current) {
   return `<nav class="o-subnav" aria-label="DevMania offers">${offers.map(o => `<a href="/offers/${o.slug}/"${o.slug === current ? ' aria-current="page"' : ''}>${esc(o.name)}</a>`).join('')}</nav>`;
 }
+
+function deadlinesSection([h, p, rows, note]) {
+  return `<section class="o-sec" id="deadlines"><div class="o-split"><div><h2>${esc(h)}</h2><p>${esc(p)}</p></div><div><table class="o-deadlines"><thead><tr><th scope="col">Who</th><th scope="col">Provider</th><th scope="col">E-invoicing</th></tr></thead><tbody>${rows.map(([who, appoint, live]) => `<tr><th scope="row">${esc(who)}</th><td>${esc(appoint)}</td><td>${esc(live)}</td></tr>`).join('')}</tbody></table><p class="o-note">${esc(note)} Source: <a href="${esc(einvoiceSource)}" target="_blank" rel="noopener">Ministerial Decision No. 244 of 2025, Article 5</a>, published by the Federal Tax Authority. Confirm how it applies to you with your tax advisor.</p></div></div></section>`;
+}
+const relatedLinks = items => `<p class="o-related">Related: ${items.map(([label, href]) => `<a href="${href}">${esc(label)}</a>`).join(' · ')}</p>`;
+const faqSchema = faq => ({'@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))});
 
 function render(o) {
   const [whoH, whoP, whoItems] = o.who;
@@ -134,11 +208,12 @@ function render(o) {
   const u = (100 / cols.length) + '%';
   return `<div class="offer">${offerNav(o.slug)}
 <section class="o-hero"><div class="o-hero-grid"><div><p class="o-kicker">${esc(o.name)}</p><h1>${esc(o.h1)}</h1><p class="o-lede">${esc(o.lede)}</p><div class="o-facts">${o.facts.map(([k, v]) => `<div><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>${waButton(o.msg)}${o.warn ? `<div class="o-warn"><i aria-hidden="true"></i><span>${esc(o.warn)}</span></div>` : ''}</div>${o.visual}</div></section>
+${o.deadlines ? deadlinesSection(o.deadlines) : ''}
 <section class="o-sec"><div class="o-split"><div><h2>${esc(whoH)}</h2><p>${esc(whoP)}</p></div><div class="o-who">${whoItems.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 <section class="o-sec"><div class="o-split"><div><h2>What you get</h2><p>${esc(getP)}</p></div><ul class="o-get">${getItems.map(([h, p, add]) => `<li${add ? ' class="o-add"' : ''}>${esc(h)}<span>${esc(p)}</span></li>`).join('')}</ul></div></section>
 <section class="o-sec"><div class="o-split"><div><h2>${esc(planH)}</h2><p>${esc(planP)}</p></div><div class="o-plan"><div class="o-weeks"><div></div><div>${cols.map(c => `<span>${esc(c)}</span>`).join('')}</div></div>${rows.map(([label, left, width, text, hot]) => `<div class="o-row"><b>${esc(label)}</b><div class="o-track" style="--u:${u}"><div class="o-bar${hot ? ' o-hot' : ''}" style="left:${left}%;width:${width}%">${esc(text)}</div></div></div>`).join('')}</div></div></section>
 <section class="o-sec"><div class="o-price"><div><h2>Price</h2><p class="o-big"><small>From</small> ${esc(price)}</p><p class="o-note">${esc(priceNote)}</p></div><div class="o-terms"><dl>${terms.map(([dt, dd]) => `<div><dt>${esc(dt)}</dt><dd>${esc(dd)}</dd></div>`).join('')}</dl></div></div></section>
-<section class="o-sec"><div class="o-split"><div><h2>Questions</h2></div><div class="o-faq">${o.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
+<section class="o-sec" id="questions"><div class="o-split"><div><h2>Questions</h2>${o.related ? relatedLinks(o.related) : ''}</div><div class="o-faq">${o.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
 <section class="o-cta"><div><h2>Tell us what you need. We reply on WhatsApp.</h2><p>Dubai and Beirut. One conversation, a fixed scope and a clear price.</p></div>${waButton('Hi DevMania, I would like to talk about the ' + o.name + '.', 'Message us about the ' + o.name)}</section>
 </div>`;
 }
@@ -151,12 +226,19 @@ export function buildOffers(page, write, org, origin) {
   fs.copyFileSync('src/offers.css', 'dist/offers.css');
   for (const o of offers) {
     const path = '/offers/' + o.slug + '/';
-    const schema = {'@context': 'https://schema.org', '@type': 'Service', name: o.name, description: o.description, url: origin + path, provider: org, areaServed: {'@type': 'Country', name: 'United Arab Emirates'},
+    const service = {'@type': 'Service', name: o.name, description: o.description, url: origin + path, provider: org, areaServed: {'@type': 'Country', name: 'United Arab Emirates'},
       offers: {'@type': 'Offer', priceCurrency: 'AED', priceSpecification: {'@type': 'PriceSpecification', minPrice: Number(o.price[0].replace(/\D/g, '')), priceCurrency: 'AED', valueAddedTaxIncluded: false}}};
+    const schema = {'@context': 'https://schema.org', '@graph': [service, faqSchema(o.faq)]};
     let html = page(o.title, o.description, path, render(o), schema);
     if (!html.includes(brandText)) throw new Error('Offer pages expect the journal header brand.');
     html = html.replace(brandText, brandLogo).replace('</head>', fontLinks + '</head>').replace('<body>', '<body class="offer-page">');
     write(path.slice(1), html);
   }
+  const t = trading;
+  const crumbs = {'@type': 'BreadcrumbList', itemListElement: [{'@type': 'ListItem', position: 1, name: 'Home', item: origin + '/'}, {'@type': 'ListItem', position: 2, name: t.name, item: origin + t.path}]};
+  const tradingSchema = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', name: t.title, description: t.description, url: origin + t.path, about: {'@type': 'Service', name: 'Software, e-invoicing integration and automation for trading companies', provider: org, areaServed: {'@type': 'Country', name: 'United Arab Emirates'}, audience: {'@type': 'BusinessAudience', name: 'UAE trading and distribution companies'}}}, faqSchema(t.faq), crumbs]};
+  let html = page(t.title, t.description, t.path, renderTrading(t), tradingSchema);
+  html = html.replace(brandText, brandLogo).replace('</head>', fontLinks + '</head>').replace('<body>', '<body class="offer-page">');
+  write(t.path.slice(1), html);
   return ['offers.css'];
 }

@@ -14,7 +14,7 @@ export const services = [
       ['Start with a brief', 'Tell us who the site serves, what visitors should accomplish, the content you already have and any systems it must connect to. If there is an existing site, include its address and the main problem you want to solve. This is enough to start discussing a sensible first release.']
     ],
     examples: [['Assia Padel court booking website','/projects/#project-website-assia-padel'],['Trackora shipment tracking dashboard','/projects/#project-website-trackora'],['Destinotel hotel booking website','/projects/#project-website-destinotel']],
-    guides: [['What affects the cost of a website in Dubai?','/pricing/#website-cost'],['Court booking website launch checklist','/blog/court-booking-website-checklist/'],['How to write a website development brief','/blog/website-development-brief/'],['Website or web application?','/blog/website-vs-web-application/']]
+    guides: [['Websites and integrations for UAE trading companies','/industries/trading-companies/'],['What affects the cost of a website in Dubai?','/pricing/#website-cost'],['Court booking website launch checklist','/blog/court-booking-website-checklist/'],['How to write a website development brief','/blog/website-development-brief/'],['Website or web application?','/blog/website-vs-web-application/']]
   },
   {
     slug: 'mobile-app-development', title: 'Mobile App Development in Dubai',
@@ -46,7 +46,7 @@ export const services = [
       ['Bring the provider details', 'Tell us which systems need to connect, what each one should send or receive and whether you already have provider documentation. Please do not send secret keys in an enquiry. We can agree on a secure way to configure access during implementation.']
     ],
     examples: [['Trackora','/projects/#project-website-trackora'],['DevMania project portfolio','/projects/']],
-    guides: [['API integration planning guide','/blog/api-integration-business-guide/'],['Keep API keys secure','/blog/api-key-security/']]
+    guides: [['UAE e-invoicing: connect your invoices to your provider','/offers/e-invoicing-readiness/'],['Software and integrations for UAE trading companies','/industries/trading-companies/'],['API integration planning guide','/blog/api-integration-business-guide/'],['Keep API keys secure','/blog/api-key-security/']]
   },
   {
     slug: 'ai-business-solutions', title: 'AI Solutions and Automation in Dubai',
@@ -61,6 +61,6 @@ export const services = [
       ['Describe your workflow', 'Explain the repeated task, the documents or systems involved, the output you want and how a person currently checks it. That is enough to discuss a practical AI feature or a simpler automation if it suits the problem better.']
     ],
     examples: [['DM-ERP concept','/projects/#project-software-procurement-ai'],['DevMania idea planner','/scope/#experiences']],
-    guides: [['Choosing a first AI use case','/blog/choose-first-ai-business-use-case/'],['Plan an AI project budget','/blog/ai-project-cost-planning/']]
+    guides: [['Automation for UAE trading companies','/industries/trading-companies/'],['Choosing a first AI use case','/blog/choose-first-ai-business-use-case/'],['Plan an AI project budget','/blog/ai-project-cost-planning/']]
   }
 ];

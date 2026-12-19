@@ -147,3 +147,12 @@ table.o-q{width:100%;border-collapse:collapse;font-size:13px}
  .o-hero .o-lede{animation-delay:.08s}.o-hero .o-pic{animation-delay:.16s}
  @keyframes o-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 }
+.o-deadlines{width:100%;border-collapse:collapse;font-size:15px}
+.o-deadlines th,.o-deadlines td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--o-line);vertical-align:top}
+.o-deadlines thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--o-mute);font-weight:600}
+.o-deadlines tbody th{font-weight:600}
+.o-note a,.o-related a,.o-more,.o-terms dt a{color:var(--o-or);text-decoration:underline;text-underline-offset:3px}
+.o-related{margin-top:18px;font-size:15px;color:var(--o-mute)}
+.o-more{font-weight:600}
+.o-crumbs{margin:0 0 8px}
+@media (max-width:640px){.o-deadlines th,.o-deadlines td{padding:10px 6px;font-size:14px}}

@@ -31,4 +31,15 @@ const einv=fs.readFileSync('dist/offers/e-invoicing-readiness/index.html','utf8'
 assert(einv.includes('not an accredited e-invoicing service provider'));
 assert(einv.includes('40% when testing with your provider passes, 30% at go-live'));
 assert.deepEqual(offerPaths,['/offers/launch-site/','/offers/ai-ops-pilot/','/offers/e-invoicing-readiness/']);
+// E-invoicing dates come from Ministerial Decision No. 244 of 2025, and the trading page is built, linked and in the sitemap.
+assert(einv.includes('Ministerial Decision No. 244 of 2025')&&einv.includes('31 March 2027')&&einv.includes('1 July 2027'));
+assert(einv.includes('"@type":"FAQPage"'));
+const trade=fs.readFileSync('dist/industries/trading-companies/index.html','utf8');
+assert.equal((trade.match(/<h1>/g)||[]).length,1);
+assert(trade.includes('href="https://www.dev-mania.com/industries/trading-companies/"')&&trade.includes('"@type":"FAQPage"'));
+assert(!/testimonial|placeholder/i.test(trade));
+for(const [,link] of trade.matchAll(/href="(\/[^"#]*)/g)){if(link==='/')continue;assert(fs.existsSync('dist'+link+(link.endsWith('/')?'index.html':'')),link);}
+assert(sitemap.includes('https://www.dev-mania.com/industries/trading-companies/'));
+assert(fs.readFileSync('dist/index.html','utf8').includes('href="/industries/trading-companies/"'));
+assert.equal((await worker.fetch(new Request('https://www.dev-mania.com/industries/trading-companies/'),{})).status,200);
 console.log('PASS offer pages: prices, Archivo, WhatsApp number, no placeholders, sitemap and Worker routing');
